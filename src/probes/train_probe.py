@@ -177,8 +177,12 @@ def main():
     model.load_state_dict(best["state"])
     metrics = {f"val_{k}": v for k, v in scores(y_val, predict(model, x_val)).items()}
 
+    predictions = None
     if args.eval_test:
-        metrics.update({f"test_{k}": v for k, v in scores(y_test, predict(model, x_test)).items()})
+        test_pred = predict(model, x_test)
+        metrics.update({f"test_{k}": v for k, v in scores(y_test, test_pred).items()})
+        # kept so the confusion matrix and per-class scores can be rebuilt from the run record
+        predictions = {"test_true": y_test.tolist(), "test_pred": test_pred.tolist()}
 
     # ---- inference time per image (probe only; encoder time added from step 1) --
     t1 = time.perf_counter()
@@ -213,6 +217,7 @@ def main():
         "inference_ms_per_image_probe": probe_ms,
         "inference_ms_per_image_encoder": encoder_ms,
         "metrics": metrics,
+        "predictions": predictions,
         "curve": curve,
     }
     os.makedirs(args.out_dir, exist_ok=True)
