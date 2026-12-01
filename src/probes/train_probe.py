@@ -19,6 +19,7 @@ Example:
 
 import argparse
 import copy
+import hashlib
 import json
 import os
 import subprocess
@@ -67,6 +68,14 @@ def scores(y_true, y_pred):
     }
 
 
+def sha256_of(path, chunk=1 << 20):
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for block in iter(lambda: fh.read(chunk), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
 def git_commit():
     try:
         return subprocess.check_output(["git", "rev-parse", "HEAD"], text=True,
@@ -97,6 +106,8 @@ def main():
     p.add_argument("--run-name", required=True)
     p.add_argument("--out-dir", required=True, help="folder for the JSON run record")
     p.add_argument("--member", default="Basant")
+    p.add_argument("--save-weights", default=None,
+                   help="optional .pt path: save the best-on-VAL probe with its standardisation statistics")
     args = p.parse_args()
 
     torch.manual_seed(args.seed)
@@ -175,6 +186,21 @@ def main():
 
     # ---- restore the best-on-VAL weights and score ------------------------
     model.load_state_dict(best["state"])
+
+    weights_sha = None
+    if args.save_weights:
+        # everything evaluate_probe.py needs to rebuild this exact classifier
+        os.makedirs(os.path.dirname(os.path.abspath(args.save_weights)), exist_ok=True)
+        torch.save({
+            "state_dict": {k: v.cpu() for k, v in model.state_dict().items()},
+            "probe": args.probe, "hidden": args.hidden, "dropout": args.dropout,
+            "in_dim": int(z_fit.shape[1]),
+            "feature_mean": torch.from_numpy(mean.astype(np.float32)),
+            "feature_std": torch.from_numpy(std.astype(np.float32)),
+            "vae_checkpoint_sha256": str(f["checkpoint_sha256"]),
+            "run_name": args.run_name,
+        }, args.save_weights)
+        weights_sha = sha256_of(args.save_weights)
     metrics = {f"val_{k}": v for k, v in scores(y_val, predict(model, x_val)).items()}
 
     predictions = None
@@ -218,6 +244,8 @@ def main():
         "inference_ms_per_image_encoder": encoder_ms,
         "metrics": metrics,
         "predictions": predictions,
+        "weights_path": args.save_weights,
+        "weights_sha256": weights_sha,
         "curve": curve,
     }
     os.makedirs(args.out_dir, exist_ok=True)
