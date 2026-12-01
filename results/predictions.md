@@ -41,6 +41,21 @@ A near-zero KL together with very few active latent units may suggest the encode
 - Lowest **reported** epoch negative ELBO was 300.98 at epoch 19.
 - These values were reported from the E1 Colab training output. See `results/E1_Baseline/history.json` for the saved numeric history.
 
+
+  ## Label efficiency (10 % of the TRAIN labels) — written by Basant, 2026-12-01
+
+**Timing, stated honestly:** this entry was written after the linear-probe runs at 10 % had been done
+(linear probe: TEST macro-F1 0.395 at 100 % → 0.350 ± 0.000 at 10 %, 3 seeds), and before the
+fine-tuned encoder and the supervised baseline were run at 10 %.
+
+**Prediction for the remaining runs (same 1,153-image subset, seed 42, SHA-256 19f4b62c…):**
+- The supervised baseline will lose much more than the linear probe when going from 100 % to 10 %,
+  because it must learn about 1.7 M encoder weights from 1,153 labelled images and will overfit,
+  while the probe fits only 1,290 weights on top of features learned from all 11,529 TRAIN images.
+- The fine-tuned encoder will lose less than the baseline, because it starts from the VAE weights.
+- At 10 %, the gap between the probe and the baseline will be smaller than at 100 %, and may reverse.
+- The 3-seed standard deviation of the two deep models will be larger than the probe's (≤ 0.003),
+  because their training is not a convex problem.
 ## Study sequencing
 
 1. E1 was run before this prediction document existed.
