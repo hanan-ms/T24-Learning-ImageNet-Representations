@@ -1,0 +1,6 @@
+run,old_val_f1,new_val_f1,old_test_f1,new_test_f1,identical
+linear_final,0.4641,0.4641,0.3945,0.3945,True
+mlp_final,0.5286,0.5286,0.4687,0.4687,True
+linear_10pct_seed0,0.3686,0.3686,0.3505,0.3505,True
+linear_10pct_seed1,0.3729,0.3729,0.3504,0.3504,True
+linear_10pct_seed2,0.3686,0.3686,0.3498,0.3498,True
