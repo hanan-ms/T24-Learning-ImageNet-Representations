@@ -94,11 +94,11 @@ In these results, last-epoch aggregate KL ranges from about **36.12 to 80.84**, 
 3. **Epoch 20 comparisons:** training budget is fixed, although some runs had lower ELBO earlier; for example E1's lowest *logged* ELBO was epoch 19, and E6's was epoch 17. The saved training checkpoints correspond to epoch 20, so the reported comparison is aligned with available saved weights.
 4. **Time and memory:** time is summed from logged per-epoch training plus validation (not total Colab session wall time); memory is peak CUDA **allocated** memory, not peak reserved memory or physical GPU usage. Runtime differences can include hardware load/Colab variation. `MiB = 2^20 bytes`.
 5. **Data paths:** the team should verify the dataset's raw storage range and the exact normalization used; the original ablation code divides pixel values by 255. Input data should be raw 0–255 images.
-6. **Study runner:** results were trained in Google Colab. The exact original notebook has not been archived in this repository yet; the team should archive it for complete provenance and test any separately reconstructed runner before claiming bitwise reproducibility.
+6. **Study runner:** results were trained in Google Colab. The original six-run notebook is archived in results/T24_VAE_Experiments.ipynb; the team should archive it for complete provenance and test any separately reconstructed runner before claiming bitwise reproducibility.
 
 ## Next team tasks
 
-- Archive the original Google Colab study notebook and environment versions/commit ID.
+- Keep environment version notes and Git commit ID alongside the archived Colab study notebook.
 - Use E3 encoder for downstream classification and latent-space analysis, then examine latent interpolation and traversals.
 - Generate identical-input original-versus-reconstructed image grids for E3 and E4.
 - Consider fixed-seed / repeated-sample validation before final model selection, and avoid using the test split for tuning.
@@ -106,12 +106,30 @@ In these results, last-epoch aggregate KL ranges from about **36.12 to 80.84**, 
 
 ## Additional experiment E7: denoising
 
-E7 is a **supplementary seventh run**, not a replacement for E4 (β = 0.5), E5 (β = 2) or E6 (KL warm-up). All six original experiments and their reported results remain part of the required VAE ablation study. This denoising run used the E1 architecture (latent dimension 64), β = 1, 20 epochs, batch size 128, learning rate 0.001, seed 42, and Gaussian input noise σ = 0.10; the reconstruction target remained clean.
+E7 is the **seventh completed VAE experiment**, added to the six required settings ablations. The original experiment records [history.json](E7_Denoising/history.json), [summary.json](E7_Denoising/summary.json), [training curves](E7_Denoising/training_curves.png), and [reconstruction examples](E7_Denoising/denoising_examples.png) are now committed on GitHub.
 
-The final noisy-to-clean validation MSE was **0.018672**, with KL **55.2249**, negative ELBO (β = 1) **303.4898**, **64/64** active units, **66.40 s** of combined training-and-validation epoch time, and **151.33 MiB** of peak allocated GPU memory. Values are rounded from the completed Colab output; original per-epoch logs and figures are awaiting upload.
+E7 was initialized and trained independently from scratch with latent size 64, β = 1, 20 epochs, batch size 128, Adam learning rate 0.001, and seed 42. Images were scaled to [0, 1]; Gaussian noise σ = 0.10 was added only to the encoder input while the reconstruction target remained clean.
 
-For an apples-to-apples robustness test, E1 and E7 were evaluated against identical corrupted validation inputs. The noisy image itself had pixel MSE **0.008991**; E1 noisy-to-clean reconstruction MSE was **0.018729**, and E7 noisy-to-clean reconstruction MSE was **0.018672**. E7 was about **0.3%** better than E1 under this protocol, but still worse than the unprocessed noisy input. Denoising outputs were visually smoother but also blurry, illustrating loss of fine detail.
+The original epoch-20 summary reports noisy-to-clean validation MSE **0.01867154**, sampled-latent reconstruction SSE per image **248.26490**, KL **55.22488**, negative ELBO (β=1) **303.48978**, **64/64** active latent units, **66.40 s** in training and validation loops, and peak allocated GPU memory **151.33 MiB**.
 
-**Selection stays E3**, using the existing E3 checkpoint from the six-run clean-input study; the selected model and downstream classification dependencies are unchanged. The original E4–E6 records are intentionally retained.
+![E7 original training curves](E7_Denoising/training_curves.png)
 
-[Source-artifact folder and upload instructions](E7_Denoising/) · [Controlled denoising comparison JSON](denoising_comparison.json)
+![E7 original clean/noisy/reconstructed examples](E7_Denoising/denoising_examples.png)
+
+### Shared seven-run learning curves
+
+All seven runs are represented in the [seven-experiment figure collection](plots/seven_experiments/), built from their actual full 20-epoch histories. E7 uses a dashed line in the combined figures to flag that its input corruption differs from the other six runs.
+
+![Seven-run validation MSE curves](plots/seven_experiments/validation_pixel_mse.svg)
+
+![Seven-run train vs validation reconstruction](plots/seven_experiments/train_validation_reconstruction.svg)
+
+### Same-noise robustness evaluation
+
+E1 and E7 were evaluated on the same 1,281 noise-corrupted validation images. The unprocessed noisy input had MSE **0.008991** against the original clean image; E1's noisy-to-clean reconstruction MSE was **0.018729** and E7's was **0.018672**. Thus E7 improved upon E1 by approximately **0.3%**, yet both VAEs produced higher pixel MSE than the noisy image itself. Outputs are visibly smoother but also blurry, so the experiment does not demonstrate recovery of fine details.
+
+![E1 and E7 identical-noise comparison](plots/seven_experiments/denoising_same_noise_comparison.svg)
+
+**Model choice remains E3**, the best comparable clean-input VAE by epoch-20 validation negative ELBO. E7 is a supplementary denoising evaluation, not a replacement for E4, E5, or E6. Neither E3 weights nor downstream probe checkpoints are modified.
+
+[Full seven-run table](experiment_comparison.csv) · [E7 source files](E7_Denoising/) · [E1/E7 fair comparison record](denoising_comparison.json)
