@@ -100,9 +100,9 @@ These measurements are taken from the **original files uploaded by Malak**: [E7 
 
 ### Original E7 visuals
 
-![Original E7 training curves](../results/E7_Denoising/training_curves.png)
+![Original E7 training curves](../results/plots/seven_experiments/E7_training_curves.png)
 
-![Clean, noisy and reconstructed validation examples](../results/E7_Denoising/denoising_examples.png)
+![Clean, noisy and reconstructed validation examples](../results/plots/seven_experiments/E7_denoising_examples.png)
 
 [Individual E7 validation MSE curve](../results/plots/seven_experiments/E7_validation_mse.svg) · [E7 reconstruction SSE curve](../results/plots/seven_experiments/E7_validation_reconstruction.svg) · [Fair E1/E7 same-noise comparison graph](../results/plots/seven_experiments/denoising_same_noise_comparison.svg)
 
@@ -121,4 +121,4 @@ The comparison is based on a single seed and noise realization. Small difference
 
 The baseline-derived **E3** checkpoint stays selected based on the original clean-input study's lowest validation negative ELBO. It and all six original histories remain unchanged for downstream experiments.
 
-[Recorded same-noise evaluation](../results/denoising_comparison.json) · [E7 source-artifact upload folder](../results/E7_Denoising/) · [Original six-run Colab study notebook](../results/T24_VAE_Experiments.ipynb)
+[Recorded same-noise evaluation](../results/denoising_comparison.json) · [E7 history and summary](../results/E7_Denoising/) · [Original six-run Colab study notebook](../results/T24_VAE_Experiments.ipynb)

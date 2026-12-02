@@ -106,15 +106,15 @@ In these results, last-epoch aggregate KL ranges from about **36.12 to 80.84**, 
 
 ## Additional experiment E7: denoising
 
-E7 is the **seventh completed VAE experiment**, added to the six required settings ablations. The original experiment records [history.json](E7_Denoising/history.json), [summary.json](E7_Denoising/summary.json), [training curves](E7_Denoising/training_curves.png), and [reconstruction examples](E7_Denoising/denoising_examples.png) are now committed on GitHub.
+E7 is the **seventh completed VAE experiment**, added to the six required settings ablations. The original experiment records [history.json](E7_Denoising/history.json), [summary.json](E7_Denoising/summary.json), [training curves](plots/seven_experiments/E7_training_curves.png), and [reconstruction examples](plots/seven_experiments/E7_denoising_examples.png) are now committed on GitHub.
 
 E7 was initialized and trained independently from scratch with latent size 64, β = 1, 20 epochs, batch size 128, Adam learning rate 0.001, and seed 42. Images were scaled to [0, 1]; Gaussian noise σ = 0.10 was added only to the encoder input while the reconstruction target remained clean.
 
 The original epoch-20 summary reports noisy-to-clean validation MSE **0.01867154**, sampled-latent reconstruction SSE per image **248.26490**, KL **55.22488**, negative ELBO (β=1) **303.48978**, **64/64** active latent units, **66.40 s** in training and validation loops, and peak allocated GPU memory **151.33 MiB**.
 
-![E7 original training curves](E7_Denoising/training_curves.png)
+![E7 original training curves](plots/seven_experiments/E7_training_curves.png)
 
-![E7 original clean/noisy/reconstructed examples](E7_Denoising/denoising_examples.png)
+![E7 original clean/noisy/reconstructed examples](plots/seven_experiments/E7_denoising_examples.png)
 
 ### Shared seven-run learning curves
 
