@@ -1,6 +1,6 @@
 # VAE Experiments and Evaluation
 
-Six VAE configurations were trained on a 10-class ImageNet subset of 64 × 64 RGB images. The training split contains 11,529 images and the validation split contains 1,281. Each experiment used 20 epochs, batch size 128, Adam with learning rate 0.001, and seed 42.
+The study contains **seven completed VAE experiments**: the six required settings ablations (E1–E6) plus E7, a supplementary denoising run. All used a 10-class ImageNet subset of 64 × 64 RGB images. The training split contains 11,529 images and the validation split contains 1,281. Each experiment used 20 epochs, batch size 128, Adam with learning rate 0.001, and seed 42.
 
 The baseline configuration is a 64-dimensional latent space with β = 1 and no KL warm-up. Each other experiment changes one setting relative to this baseline.
 
@@ -14,8 +14,9 @@ The baseline configuration is a 64-dimensional latent space with β = 1 and no K
 | E4 — Beta 0.5 | 64 | 0.5 | Off |
 | E5 — Beta 2 | 64 | 2.0 | Off |
 | E6 — KL warm-up | 64 | 1.0 | First 10 epochs |
+| E7 — Denoising (noisy input) | 64 | 1.0 | Off |
 
-For E6, the effective β increased from 0.1 in epoch 1 to 1.0 in epoch 10 and remained at 1.0 thereafter.
+For E6, the effective β increased from 0.1 in epoch 1 to 1.0 in epoch 10 and remained at 1.0 thereafter. E7 adds Gaussian noise (σ = 0.10) to the encoder input only and uses clean reconstruction targets. **E7 validation losses are not directly comparable to E1–E6 clean-input losses.**
 
 ## Evaluation
 
@@ -33,8 +34,9 @@ Validation MSE is calculated from deterministic reconstructions using the poster
 | E4 | **0.01723** | **223.04** | 80.84 | 303.89 | 64/64 | 56.63 | 153.66 |
 | E5 | 0.02031 | 276.82 | 36.12 | 312.94 | 64/64 | 57.24 | 153.66 |
 | E6 | 0.01854 | 247.71 | 58.15 | 305.86 | 60/64 | 56.87 | 153.66 |
+| E7 (noisy → clean) | 0.01867 | 248.26 | 55.22 | 303.49 | 64/64 | 66.40 | 151.33 |
 
-The exact measurements are available in [experiment_comparison.csv](../results/experiment_comparison.csv), with epoch-by-epoch histories stored in the corresponding experiment folders.
+The exact measurements for **all seven runs** are available in [experiment_comparison.csv](../results/experiment_comparison.csv), with genuine 20-epoch histories stored in [E1–E6](../results/) and [E7_Denoising](../results/E7_Denoising/history.json). E1–E6 use clean-input evaluation; E7 uses noisy inputs and clean targets. Reported time includes training and validation.
 
 ## Training and validation curves
 
@@ -42,7 +44,25 @@ The exact measurements are available in [experiment_comparison.csv](../results/e
 
 ![Training and validation KL divergence](../results/plots/train_vs_validation_kl.svg)
 
-The combined [validation negative ELBO](../results/plots/validation_negative_elbo.svg) and [validation reconstruction](../results/plots/validation_reconstruction.svg) curves show the six experiments on common axes.
+The original [six-run validation negative ELBO](../results/plots/validation_negative_elbo.svg) and [six-run reconstruction](../results/plots/validation_reconstruction.svg) charts are retained as historical records.
+
+### Seven-experiment curves
+
+The seven-experiment charts include E7 from its **original uploaded training history**, with a dashed line and a prominent annotation indicating its noisy-input protocol.
+
+![Validation pixel MSE for seven experiments](../results/plots/seven_experiments/validation_pixel_mse.svg)
+
+![Validation reconstruction SSE for seven experiments](../results/plots/seven_experiments/validation_reconstruction.svg)
+
+![Validation KL divergence for seven experiments](../results/plots/seven_experiments/validation_kl.svg)
+
+![Validation negative ELBO for seven experiments](../results/plots/seven_experiments/validation_negative_elbo.svg)
+
+![Training and validation reconstruction for all seven](../results/plots/seven_experiments/train_validation_reconstruction.svg)
+
+![Training and validation KL for all seven](../results/plots/seven_experiments/train_validation_kl.svg)
+
+Because E7 receives corrupted inputs, these shared graphs show its training progression **for completeness**, not as a directly comparable model-selection score.
 
 ## Discussion
 
@@ -68,14 +88,23 @@ In addition to the **six required VAE settings experiments above**, E7 was train
 
 | E7 (epoch 20) | Value |
 |---|---:|
-| Validation pixel MSE, noisy → clean | 0.018672 |
-| Validation KL per image | 55.2249 |
-| Validation negative ELBO (β = 1) | 303.4898 |
+| Validation pixel MSE, noisy → clean | 0.01867154 |
+| Validation sampled-latent reconstruction SSE per image | 248.26490 |
+| Validation KL per image | 55.22488 |
+| Validation negative ELBO (β = 1) | 303.48978 |
 | Active latent units | 64/64 |
-| Training + validation epoch time | 66.40 s |
-| Peak CUDA allocated memory | 151.33 MiB |
+| Training + validation epoch time | 66.39568 s |
+| Peak CUDA allocated memory | 151.32520 MiB |
 
-These are rounded outputs from the completed Colab run; the original E7 [`history.json` and `summary.json`](../results/E7_Denoising/) have **not yet been uploaded to GitHub**. E7's validation error is measured on noisy inputs, whereas E1–E6 were evaluated on clean inputs. **Do not rank these input conditions as equivalent.**
+These measurements are taken from the **original files uploaded by Malak**: [E7 history.json](../results/E7_Denoising/history.json) and [E7 summary.json](../results/E7_Denoising/summary.json). E7 was evaluated on the same 1,281-image validation split, with Gaussian noise on its inputs. E7's validation error is measured on noisy inputs, whereas E1–E6 were evaluated on clean inputs. **Do not rank these input conditions as equivalent.**
+
+### Original E7 visuals
+
+![Original E7 training curves](../results/E7_Denoising/training_curves.png)
+
+![Clean, noisy and reconstructed validation examples](../results/E7_Denoising/denoising_examples.png)
+
+[Individual E7 validation MSE curve](../results/plots/seven_experiments/E7_validation_mse.svg) · [E7 reconstruction SSE curve](../results/plots/seven_experiments/E7_validation_reconstruction.svg) · [Fair E1/E7 same-noise comparison graph](../results/plots/seven_experiments/denoising_same_noise_comparison.svg)
 
 ### Controlled E1/E7 noisy-input comparison
 
