@@ -61,3 +61,35 @@ Posterior collapse can occur when the approximate posterior approaches the prior
 The reconstructions retain broad shapes and colors but lose fine details. The [E3 and E4 reconstruction comparison](https://drive.google.com/file/d/1TsbPtCPc1NcFqxHNxqn0OKpaFdexHd-r/view) illustrates this. The comparison is based on one run per configuration; small differences should not be treated as statistically conclusive.
 
 The original training notebook is [T24_VAE_Experiments.ipynb](../results/T24_VAE_Experiments.ipynb). The selected [E3 checkpoint](https://drive.google.com/file/d/1RvYug7dPSXC1YuVNoEC67lg2w_yTJDc7/view) is stored on Google Drive.
+
+## Additional experiment: E7 — Denoising VAE
+
+In addition to the **six required VAE settings experiments above**, E7 was trained independently for 20 epochs with the E1 baseline configuration (latent size 64, β = 1, Adam learning rate 0.001, batch size 128, seed 42). Gaussian noise (standard deviation σ = 0.10, on pixel values scaled to [0, 1]) was added **only to the encoder input**, clipped to [0, 1]. The reconstruction loss was calculated against the original **clean** image.
+
+| E7 (epoch 20) | Value |
+|---|---:|
+| Validation pixel MSE, noisy → clean | 0.018672 |
+| Validation KL per image | 55.2249 |
+| Validation negative ELBO (β = 1) | 303.4898 |
+| Active latent units | 64/64 |
+| Training + validation epoch time | 66.40 s |
+| Peak CUDA allocated memory | 151.33 MiB |
+
+These are rounded outputs from the completed Colab run; the original E7 [`history.json` and `summary.json`](../results/E7_Denoising/) have **not yet been uploaded to GitHub**. E7's validation error is measured on noisy inputs, whereas E1–E6 were evaluated on clean inputs. **Do not rank these input conditions as equivalent.**
+
+### Controlled E1/E7 noisy-input comparison
+
+Both checkpoints were evaluated on the **same 1,281 validation images** corrupted using the same Gaussian noise (σ = 0.10). Deterministic reconstructions used `decoder(mu(input))`; MSE was measured against the clean target.
+
+| Metric | E1 baseline | E7 denoising |
+|---|---:|---:|
+| Clean → clean validation MSE | 0.018563 | 0.018727 |
+| Noisy → clean validation MSE | 0.018729 | **0.018672** |
+
+The unprocessed **noisy input MSE was 0.008991**. E7's noisy-input performance improved by approximately **0.3% relative to E1**, but neither VAE reconstruction improved pixel MSE over the original noisy image. Qualitatively, the outputs removed some visible high-frequency noise but remained blurry and lost fine image details. This is a limited improvement in relative robustness rather than successful recovery of the clean image.
+
+The comparison is based on a single seed and noise realization. Small differences are not statistically conclusive.
+
+The baseline-derived **E3** checkpoint stays selected based on the original clean-input study's lowest validation negative ELBO. It and all six original histories remain unchanged for downstream experiments.
+
+[Recorded same-noise evaluation](../results/denoising_comparison.json) · [E7 source-artifact upload folder](../results/E7_Denoising/) · [Four sample types: original six-run notebook](../results/T24_VAE_Experiments.ipynb)
