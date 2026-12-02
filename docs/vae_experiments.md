@@ -80,7 +80,7 @@ Posterior collapse can occur when the approximate posterior approaches the prior
 
 The reconstructions retain broad shapes and colors but lose fine details. The [E3 and E4 reconstruction comparison](https://drive.google.com/file/d/1TsbPtCPc1NcFqxHNxqn0OKpaFdexHd-r/view) illustrates this. The comparison is based on one run per configuration; small differences should not be treated as statistically conclusive.
 
-The original training notebook is [T24_VAE_Experiments.ipynb](../results/T24_VAE_Experiments.ipynb). The selected [E3 checkpoint](https://drive.google.com/file/d/1RvYug7dPSXC1YuVNoEC67lg2w_yTJDc7/view) is stored on Google Drive.
+The original six-experiment training notebook is [T24_VAE_Experiments.ipynb](../results/T24_VAE_Experiments.ipynb). The seventh denoising run has a [reproducible E7 training and resume script](../train_denoising_vae.py), based on the completed Colab training protocol. The selected [E3 checkpoint](https://drive.google.com/file/d/1RvYug7dPSXC1YuVNoEC67lg2w_yTJDc7/view) is stored on Google Drive.
 
 ## Additional experiment: E7 — Denoising VAE
 
