@@ -32,6 +32,6 @@
       "noisy_to_clean_mse": 0.018672
     }
   },
-  "source": "Rounded Colab console comparison provided after training E7; full precision original experiment files are pending upload from Malak.",
+  "source": "Same-noise validation measurements transcribed from the completed independent Colab E1/E7 comparison (rounded to six decimals). Original E7 training history and summary are now committed in results/E7_Denoising/.",
   "interpretation": "E7 is slightly better than E1 on the same noisy input, but neither reconstructed image improves pixel MSE relative to the unprocessed noisy input."
 }
