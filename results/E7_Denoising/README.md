@@ -71,5 +71,6 @@ This denoising validation condition differs from the **clean-input** E1–E6 stu
 - [E1–E7 same-noise evaluation record](../denoising_comparison.json)
 - [Study methodology and comparative discussion](../../docs/vae_experiments.md)
 - [Seven-run figures](../plots/seven_experiments/)
+- [Reproducible denoising training script](../../train_denoising_vae.py) (defaults to a separate replication folder)
 
 Model weights remain on the shared project Google Drive; the existing E3 checkpoint used by other team members has not changed.
