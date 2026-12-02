@@ -92,4 +92,4 @@ The comparison is based on a single seed and noise realization. Small difference
 
 The baseline-derived **E3** checkpoint stays selected based on the original clean-input study's lowest validation negative ELBO. It and all six original histories remain unchanged for downstream experiments.
 
-[Recorded same-noise evaluation](../results/denoising_comparison.json) · [E7 source-artifact upload folder](../results/E7_Denoising/) · [Four sample types: original six-run notebook](../results/T24_VAE_Experiments.ipynb)
+[Recorded same-noise evaluation](../results/denoising_comparison.json) · [E7 source-artifact upload folder](../results/E7_Denoising/) · [Original six-run Colab study notebook](../results/T24_VAE_Experiments.ipynb)
