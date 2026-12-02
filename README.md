@@ -33,6 +33,20 @@ The negative ELBO was evaluated using β = 1 for all configurations. **E3 (laten
 
 [Experiments and analysis](docs/vae_experiments.md) · [Detailed results](results/experiment_comparison.csv) · [Original Colab notebook](results/T24_VAE_Experiments.ipynb)
 
+## Additional Experiment: E7 Denoising
+
+As a supplementary experiment beyond the six VAE runs required for Milestone 1, **E7** uses the same baseline architecture (latent dimension 64, β = 1, 20 epochs, batch size 128, Adam learning rate 0.001) and adds Gaussian noise (σ = 0.10) **only to the input**; the target image remains clean.
+
+| Experiment | Input → target | Validation MSE ↓ | Negative ELBO (β=1) ↓ | Active units | Training + VAL (s) | Peak allocated GPU (MiB) |
+|---|---|---:|---:|---:|---:|---:|
+| E7 — Denoising | Noisy → clean | 0.018672 | 303.49 | 64/64 | 66.40 | 151.33 |
+
+E7 is **not directly ranked against clean-input E1–E6**. On the **same noisy validation images**, E7's MSE was 0.018672 versus E1's 0.018729; the unprocessed noisy input itself had MSE 0.008991. E7 slightly improved on E1 but did **not** improve pixel MSE relative to the noisy input. Reconstructed images remained noticeably blurred.
+
+**E3 remains the selected encoder**, and its checkpoint and Drive path are unchanged. The original E1–E6 results, plots, and notebook remain available. The authentic E7 epoch history, summary, and example images are pending upload by Malak to [results/E7_Denoising/](results/E7_Denoising/).
+
+[E7 methodology](docs/vae_experiments.md#additional-experiment-e7--denoising-vae) · [Same-noise comparison](results/denoising_comparison.json)
+
 ## Training and Validation Curves
 
 ![Reconstruction error](results/plots/train_vs_validation_reconstruction.svg)
