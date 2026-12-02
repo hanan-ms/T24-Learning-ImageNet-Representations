@@ -48,7 +48,7 @@ Both E1 and E7 were additionally evaluated on *the same noisy validation inputs*
 
 ![E7 qualitative denoising examples](results/E7_Denoising/denoising_examples.png)
 
-[Full E7 experiment results](results/E7_Denoising/) · [Original 20-epoch history](results/E7_Denoising/history.json) · [Original summary](results/E7_Denoising/summary.json) · [Same-noise comparison](results/denoising_comparison.json)
+[Full E7 experiment results](results/E7_Denoising/) · [Original 20-epoch history](results/E7_Denoising/history.json) · [Original summary](results/E7_Denoising/summary.json) · [Denoising training code](train_denoising_vae.py) · [Same-noise comparison](results/denoising_comparison.json)
 
 ## Training and Validation Curves — all seven experiments
 
