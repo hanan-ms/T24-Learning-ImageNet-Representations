@@ -1,0 +1,37 @@
+{
+  "experiment": "E1 versus E7 noise robustness validation check",
+  "dataset": {
+    "split": "validation",
+    "image_count": 1281,
+    "image_shape": [
+      3,
+      64,
+      64
+    ]
+  },
+  "protocol": {
+    "noise_type": "Gaussian",
+    "noise_std": 0.1,
+    "noise_clipped_to": [
+      0,
+      1
+    ],
+    "same_noise_for_both_models": true,
+    "noise_generator_seed": 1042,
+    "reconstruction": "decoder(posterior_mean)",
+    "mse_target": "clean_original"
+  },
+  "results": {
+    "noisy_input_mse": 0.008991,
+    "E1_Baseline": {
+      "clean_to_clean_mse": 0.018563,
+      "noisy_to_clean_mse": 0.018729
+    },
+    "E7_Denoising": {
+      "clean_to_clean_mse": 0.018727,
+      "noisy_to_clean_mse": 0.018672
+    }
+  },
+  "source": "Rounded Colab console comparison provided after training E7; full precision original experiment files are pending upload from Malak.",
+  "interpretation": "E7 is slightly better than E1 on the same noisy input, but neither reconstructed image improves pixel MSE relative to the unprocessed noisy input."
+}
