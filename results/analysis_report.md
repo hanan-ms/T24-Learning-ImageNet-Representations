@@ -103,3 +103,15 @@ In these results, last-epoch aggregate KL ranges from about **36.12 to 80.84**, 
 - Generate identical-input original-versus-reconstructed image grids for E3 and E4.
 - Consider fixed-seed / repeated-sample validation before final model selection, and avoid using the test split for tuning.
 - Later extend the repository for GAN, VAE-GAN and full project reporting.
+
+## Additional experiment E7: denoising
+
+E7 is a **supplementary seventh run**, not a replacement for E4 (β = 0.5), E5 (β = 2) or E6 (KL warm-up). All six original experiments and their reported results remain part of the required VAE ablation study. This denoising run used the E1 architecture (latent dimension 64), β = 1, 20 epochs, batch size 128, learning rate 0.001, seed 42, and Gaussian input noise σ = 0.10; the reconstruction target remained clean.
+
+The final noisy-to-clean validation MSE was **0.018672**, with KL **55.2249**, negative ELBO (β = 1) **303.4898**, **64/64** active units, **66.40 s** of combined training-and-validation epoch time, and **151.33 MiB** of peak allocated GPU memory. Values are rounded from the completed Colab output; original per-epoch logs and figures are awaiting upload.
+
+For an apples-to-apples robustness test, E1 and E7 were evaluated against identical corrupted validation inputs. The noisy image itself had pixel MSE **0.008991**; E1 noisy-to-clean reconstruction MSE was **0.018729**, and E7 noisy-to-clean reconstruction MSE was **0.018672**. E7 was about **0.3%** better than E1 under this protocol, but still worse than the unprocessed noisy input. Denoising outputs were visually smoother but also blurry, illustrating loss of fine detail.
+
+**Selection stays E3**, using the existing E3 checkpoint from the six-run clean-input study; the selected model and downstream classification dependencies are unchanged. The original E4–E6 records are intentionally retained.
+
+[Source-artifact folder and upload instructions](E7_Denoising/) · [Controlled denoising comparison JSON](denoising_comparison.json)
