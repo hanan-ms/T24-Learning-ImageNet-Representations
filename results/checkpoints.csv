@@ -1,0 +1,6 @@
+file,model,run_name,storage,sha256,val_macro_f1,test_macro_f1,member
+linear_final_ckpt.pt,"Linear probe, 100 % labels",linear_final_ckpt,Google Drive: T24_Probe_Results/checkpoints/linear_final_ckpt.pt,6e2d65b13526807ca92d6ea68ecb78bbc4c10dfed4e5095d5ee6dba205316bba,0.4641,0.3945,Basant
+mlp_final_ckpt.pt,"MLP probe, 100 % labels",mlp_final_ckpt,Google Drive: T24_Probe_Results/checkpoints/mlp_final_ckpt.pt,94ca745c89651a856b6f058daba4c1ad7e0caa3e99341d29b1b50bf32d2de8b8,0.5286,0.4687,Basant
+linear_10pct_seed0_ckpt.pt,"Linear probe, 10 % labels, seed 0",linear_10pct_seed0_ckpt,Google Drive: T24_Probe_Results/checkpoints/linear_10pct_seed0_ckpt.pt,22663faf307788b875ce5da9047aa067a87fed1c01f19d005cee18c0ef970410,0.3686,0.3505,Basant
+linear_10pct_seed1_ckpt.pt,"Linear probe, 10 % labels, seed 1",linear_10pct_seed1_ckpt,Google Drive: T24_Probe_Results/checkpoints/linear_10pct_seed1_ckpt.pt,aa279758aca4dcba01d4f329d9da0772b16d7a3d46d42bef23f8540b3a08c59c,0.3729,0.3504,Basant
+linear_10pct_seed2_ckpt.pt,"Linear probe, 10 % labels, seed 2",linear_10pct_seed2_ckpt,Google Drive: T24_Probe_Results/checkpoints/linear_10pct_seed2_ckpt.pt,5f6ec8b6ec4a28aff524db27d053c9e6ce48eaeb3d48ef78fac22ee561dc6828,0.3686,0.3498,Basant

@@ -1,0 +1,29 @@
+{
+  "checkpoint": "/content/drive/MyDrive/T24_VAE_Results/VAE_6_Experiments/E3_Latent128/checkpoint.pth",
+  "checkpoint_sha256": "6cf2256ea897bea83fc9b7c2557c96d3366a371ce347c2eb2f286a4d23d86c42",
+  "vae_config": {
+    "name": "E3_Latent128",
+    "latent_dim": 128,
+    "beta": 1.0,
+    "warmup": false
+  },
+  "latent_dim": 128,
+  "shapes": {
+    "train": [
+      11529,
+      128
+    ],
+    "val": [
+      1281,
+      128
+    ],
+    "test": [
+      500,
+      128
+    ]
+  },
+  "encode_seconds_all_splits": 19.523867578999898,
+  "peak_gpu_memory_mib": null,
+  "gpu": "cpu",
+  "active_units_val": 124
+}

@@ -1,0 +1,3 @@
+model,val_accuracy,val_macro_f1,test_accuracy,test_macro_f1,trainable_params,frozen_encoder_params,training_time_s,inference_ms_per_image (encoder+probe),peak_gpu_memory_mib,hardware
+Linear probe (frozen E3 encoder),0.4692,0.4641,0.398,0.3945,1290,1738976,1.77,1.467,,cpu
+MLP probe (frozen E3 encoder),0.5316,0.5286,0.474,0.4687,35594,1738976,5.83,1.469,,cpu
