@@ -1,0 +1,6 @@
+,best_val_accuracy,best_val_accuracy,best_val_macro_f1,best_val_macro_f1,training_time_seconds,training_time_seconds
+,mean,std,mean,std,mean,std
+model,,,,,,
+ResNet-18,0.9508,0.0043,0.9505,0.0041,344.7561,86.192
+Supervised baseline,0.5381,0.0219,0.5347,0.0223,37.9238,9.3015
+VAE fine-tuned,0.5628,0.0062,0.559,0.0075,47.1233,11.7396

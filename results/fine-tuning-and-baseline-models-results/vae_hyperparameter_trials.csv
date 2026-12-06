@@ -1,0 +1,4 @@
+trial,learning_rate,batch_size,max_steps,patience,best_step,best_val_accuracy,best_val_macro_f1,training_time_seconds,parameters,checkpoint
+1,0.0001,64,5430,5,4887,0.6916471506635441,0.6847461974386093,111.93904066085815,1740266,/content/drive/MyDrive/CI DATASET/My_Experiments/vae_trial_1_best.pth
+2,0.0003,64,5430,5,5068,0.7447306791569087,0.740886952946133,111.08311700820923,1740266,/content/drive/MyDrive/CI DATASET/My_Experiments/vae_trial_2_best.pth
+3,0.001,64,5430,5,3077,0.7392661982825918,0.7395482627516317,80.50045084953308,1740266,/content/drive/MyDrive/CI DATASET/My_Experiments/vae_trial_3_best.pth

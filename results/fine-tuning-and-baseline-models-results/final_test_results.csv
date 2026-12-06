@@ -1,0 +1,13 @@
+Model,Type,Data,Test Accuracy,Test Macro-F1
+VAE Fine-tuned - 100%,vae,full,0.734,0.7359988569800521
+Baseline - 100%,baseline,full,0.724,0.7226093716779027
+ResNet18 - 100%,resnet,full,0.97,0.9700421501934106
+VAE Fine-tuned - 10% - Seed 42,vae,10pct,0.524,0.5201803853451237
+VAE Fine-tuned - 10% - Seed 123,vae,10pct,0.524,0.5235466902411978
+VAE Fine-tuned - 10% - Seed 2026,vae,10pct,0.538,0.5313728215005115
+Baseline - 10% - Seed 42,baseline,10pct,0.528,0.5271608964694532
+Baseline - 10% - Seed 123,baseline,10pct,0.512,0.5132948537391484
+Baseline - 10% - Seed 2026,baseline,10pct,0.508,0.5066543446586635
+ResNet18 - 10% - Seed 42,resnet,10pct,0.958,0.958521698742174
+ResNet18 - 10% - Seed 123,resnet,10pct,0.956,0.956177830978109
+ResNet18 - 10% - Seed 2026,resnet,10pct,0.964,0.9640392799340116

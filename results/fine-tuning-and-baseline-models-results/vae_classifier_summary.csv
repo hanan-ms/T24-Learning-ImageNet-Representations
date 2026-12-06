@@ -1,0 +1,2 @@
+model,learning_rate,batch_size,max_epochs,patience,best_epoch,best_val_accuracy,best_val_macro_f1,training_time_seconds,total_parameters
+VAE pretrained encoder + classifier,0.001,64,30,5,8,0.7064793130366901,0.6999563394536327,52.864946365356445,1740266
