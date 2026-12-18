@@ -1,0 +1,3 @@
+encoder,val_accuracy,val_macro_f1,test_accuracy,test_macro_f1
+VAE (E3_Latent128) — M1,0.4692,0.4641,0.398,0.3945
+VAE-GAN (ep50) — M2,0.4902,0.482,0.426,0.4191

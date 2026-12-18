@@ -1,0 +1,5 @@
+model,sampling,fid_10k,kid_mean_10k,kid_std_10k,classifier_agreement_pct,val_recon_mse,training_time_s
+VAE (E3_Latent128),"Prior N(0,I)",263.403,0.244937,0.002648,N/A,0.017414,58.42
+VAE (E3_Latent128),Class-Conditional (Ledoit-Wolf),264.018,0.238392,0.002808,PENDING_PERSON_4,0.017414,58.42
+VAE-GAN (v2_stable_ep50),"Prior N(0,I)",235.0852,0.208272,0.002708,N/A,0.01761,1100.55
+VAE-GAN (v2_stable_ep50),Class-Conditional (Ledoit-Wolf),257.5264,0.219949,0.002493,PENDING_PERSON_4,0.01761,1100.55
