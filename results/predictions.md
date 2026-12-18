@@ -62,3 +62,17 @@ fine-tuned encoder and the supervised baseline were run at 10 %.
 2. Record and commit predictions for E2–E6.
 3. Run E2–E6 without changing their hypotheses in retrospect.
 4. Compare observed results with these predictions in the final report.
+
+## Study: Image Generation & VAE vs. VAE-GAN
+**Author:** Malak Sherif Mahmoud
+
+### Predictions & Reasoning
+1. **Unconditional (Prior) vs. Class-Conditional Generation (VAE E3):**
+   - Samples drawn from the standard normal prior $\mathcal{N}(0, I)$ will look blurry and often mix textures from multiple classes, because the aggregate posterior does not perfectly match the prior and pixel-wise MSE reconstruction loss averages out high-frequency details.
+   - Fitting a class-conditional Gaussian (with Ledoit-Wolf shrinkage covariance) to the TRAIN posterior means $\mu$ per class should yield much more recognizable per-class objects, lower FID/KID, and higher classifier agreement than unconditional prior sampling.
+2. **VAE vs. VAE-GAN Image Quality & Reconstruction:**
+   - Adding a convolutional discriminator trained from scratch with an adversarial loss will push the decoder to generate sharper textures and clearer edges, improving (lowering) FID and KID compared to the Milestone 1 VAE (`E3_Latent128`).
+   - However, pixel-wise validation MSE on reconstructions is expected to stay similar or slightly worsen, because adversarial training prioritizes perceptual realism over exact pixel-level averaging.
+   - Adversarial training is likely to experience early instability (e.g., discriminator dominating early or partial mode collapse) before stabilizing with proper loss weighting and regularization (such as spectral normalization and Adam with $\beta_1=0.5$).
+3. **Latent Representation Quality (Linear Probe):**
+   - Joint adversarial training may slightly alter the encoder's latent space compared to pure VAE training. We expect the VAE-GAN encoder's linear-probe accuracy to remain close to or slightly improve over the VAE encoder if the discriminator encourages more semantically coherent object structures, though excessive adversarial weight could degrade linear separability if reconstruction fidelity suffers.
