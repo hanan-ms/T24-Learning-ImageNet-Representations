@@ -1,0 +1,58 @@
+{
+  "run_id": "m2_vae_e3_generation",
+  "member": "Malak Sherif Mahmoud",
+  "commit_hash": "TBD",
+  "model": "VAE (E3_Latent128)",
+  "checkpoint_sha256": "6cf2256ea897bea83fc9b7c2557c96d3366a371ce347c2eb2f286a4d23d86c42",
+  "config": {
+    "latent_dim": 128,
+    "beta": 1.0,
+    "num_generated_images": 10000,
+    "class_conditional_method": "per_class_gaussian_ledoit_wolf_on_train_mu",
+    "fid_kid_library": "torch-fidelity (InceptionV3 2048-dim, kid_subset_size=1000, kid_subsets=100)",
+    "fid_kid_reference_split": "TRAIN (11,529 images)",
+    "seed": 42
+  },
+  "gpu": "Tesla T4",
+  "parameters": {
+    "total": 2957251,
+    "encoder": 1738976,
+    "decoder": 1218275
+  },
+  "training_time_seconds_m1": 58.42146040899979,
+  "generation_time_ms_per_image": {
+    "prior": 0.1817481761999943,
+    "class_conditional": 0.1855209762999948
+  },
+  "peak_gpu_memory_mb": 3437.974609375,
+  "metrics": {
+    "val_recon_mse_per_pixel": 0.017413563980310652,
+    "prior": {
+      "fid": 263.4029681413923,
+      "kid_mean": 0.2449369788169861,
+      "kid_std": 0.00264824467357452
+    },
+    "class_conditional": {
+      "fid": 264.01804805500024,
+      "kid_mean": 0.23839218854904176,
+      "kid_std": 0.002808413728586218
+    },
+    "copy_check_rmse": {
+      "mean_rmse": 0.16718344390392303,
+      "min_rmse": 0.11066149920225143,
+      "max_rmse": 0.2136770337820053
+    },
+    "ledoit_wolf_shrinkage_per_class": {
+      "0": 0.05836198851466179,
+      "1": 0.07010971754789352,
+      "2": 0.04998403042554855,
+      "3": 0.05967218801379204,
+      "4": 0.0653589516878128,
+      "5": 0.05996055528521538,
+      "6": 0.04674116149544716,
+      "7": 0.06922124326229095,
+      "8": 0.041890453547239304,
+      "9": 0.0537535734474659
+    }
+  }
+}
