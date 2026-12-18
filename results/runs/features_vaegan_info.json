@@ -1,0 +1,44 @@
+{
+  "checkpoint": "/content/drive/MyDrive/T24_Milestone_2/checkpoints/checkpoint_m2_vaegan_v2_stable.pth",
+  "checkpoint_sha256": "5d6d95c019ec8fec2d223cc5a3c00bffa9ded0d1a391c62376b51a4c8745ab09",
+  "vaegan_config": {
+    "run_name": "m2_vaegan_v2_stable",
+    "epochs": 50,
+    "warmup_epochs": 5,
+    "use_spectral_norm": true,
+    "lr_g": 0.0003,
+    "lr_d": 0.0001,
+    "beta1": 0.5,
+    "beta2": 0.999,
+    "real_label": 0.9,
+    "beta_kl": 1.0,
+    "lambda_recon": 1.0,
+    "lambda_fm": 250.0,
+    "lambda_adv": 15.0,
+    "grad_clip": 5.0,
+    "fid_every": 5,
+    "preset": "stable",
+    "latent_dim": 128,
+    "batch_size": 128,
+    "seed": 42
+  },
+  "latent_dim": 128,
+  "shapes": {
+    "train": [
+      11529,
+      128
+    ],
+    "val": [
+      1281,
+      128
+    ],
+    "test": [
+      500,
+      128
+    ]
+  },
+  "encode_seconds_all_splits": 1.2728255849997367,
+  "peak_gpu_memory_mib": 167.25927734375,
+  "gpu": "Tesla T4",
+  "active_units_val": 126
+}

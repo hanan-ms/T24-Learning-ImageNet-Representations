@@ -1,0 +1,84 @@
+{
+  "run_id": "m2_vaegan_evaluation",
+  "member": "Malak Sherif Mahmoud",
+  "commit_hash": "TBD",
+  "selected_checkpoint": "checkpoint_m2_vaegan_v2_stable.pth",
+  "selected_epoch": 50,
+  "selected_sha256": "5d6d95c019ec8fec2d223cc5a3c00bffa9ded0d1a391c62376b51a4c8745ab09",
+  "fid_kid_library": "torch-fidelity (InceptionV3 2048-dim, 10,000 generated vs 11,529 TRAIN)",
+  "candidates_evaluated": [
+    {
+      "label": "v2_stable_ep20",
+      "epoch": 20,
+      "checkpoint": "checkpoint_m2_vaegan_v2_stable_best_fid.pth",
+      "sha256": "79c95b799d4e781a8bf18e846c2d78dee639928a9c58558ce2a238dfb84c6512",
+      "val_recon_mse_per_pixel": 0.020610689285162555,
+      "prior": {
+        "fid": 211.5852768987208,
+        "kid_mean": 0.16871918678283693,
+        "kid_std": 0.0019298503047021792
+      },
+      "class_conditional": {
+        "fid": 259.4107210860714,
+        "kid_mean": 0.22392674207687377,
+        "kid_std": 0.002622399653562973
+      },
+      "generation_time_ms_per_image": {
+        "prior": 0.17660773629995674,
+        "class_conditional": 0.18658246440018048
+      },
+      "training_time_seconds": 376.75784754899905
+    },
+    {
+      "label": "v2_stable_ep50",
+      "epoch": 50,
+      "checkpoint": "checkpoint_m2_vaegan_v2_stable.pth",
+      "sha256": "5d6d95c019ec8fec2d223cc5a3c00bffa9ded0d1a391c62376b51a4c8745ab09",
+      "val_recon_mse_per_pixel": 0.0176102776281999,
+      "prior": {
+        "fid": 235.08523190752993,
+        "kid_mean": 0.20827193975448607,
+        "kid_std": 0.0027078833736039263
+      },
+      "class_conditional": {
+        "fid": 257.52637417050556,
+        "kid_mean": 0.21994899749755858,
+        "kid_std": 0.0024927208005844858
+      },
+      "generation_time_ms_per_image": {
+        "prior": 0.14316897509997945,
+        "class_conditional": 0.18481583920001868
+      },
+      "training_time_seconds": 1100.545057948
+    }
+  ],
+  "copy_check_rmse": {
+    "mean_rmse": 0.1475249081850052,
+    "min_rmse": 0.11170751601457596,
+    "max_rmse": 0.20654670894145966
+  },
+  "ledoit_wolf_shrinkage_100pct": {
+    "0": 0.06876372545957565,
+    "1": 0.08004561066627502,
+    "2": 0.05644529312849045,
+    "3": 0.07221748679876328,
+    "4": 0.07328152656555176,
+    "5": 0.06703297048807144,
+    "6": 0.048093486577272415,
+    "7": 0.07971607893705368,
+    "8": 0.04661284014582634,
+    "9": 0.065414197742939
+  },
+  "ledoit_wolf_shrinkage_10pct": {
+    "0": 0.42718058824539185,
+    "1": 0.48220711946487427,
+    "2": 0.38102608919143677,
+    "3": 0.44656896591186523,
+    "4": 0.4348040819168091,
+    "5": 0.41625159978866577,
+    "6": 0.3283623158931732,
+    "7": 0.4579733610153198,
+    "8": 0.3331758975982666,
+    "9": 0.4322625994682312
+  }
+}
