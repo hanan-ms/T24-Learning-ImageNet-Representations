@@ -76,3 +76,12 @@ fine-tuned encoder and the supervised baseline were run at 10 %.
    - Adversarial training is likely to experience early instability (e.g., discriminator dominating early or partial mode collapse) before stabilizing with proper loss weighting and regularization (such as spectral normalization and Adam with $\beta_1=0.5$).
 3. **Latent Representation Quality (Linear Probe):**
    - Joint adversarial training may slightly alter the encoder's latent space compared to pure VAE training. We expect the VAE-GAN encoder's linear-probe accuracy to remain close to or slightly improve over the VAE encoder if the discriminator encourages more semantically coherent object structures, though excessive adversarial weight could degrade linear separability if reconstruction fidelity suffers.
+## Study: Three Advanced Image Classifiers (Residual Classifier — ResNet18-64)
+**Author:** <Basant>
+### Predictions & Reasoning
+1. **Residual Convolutional Network (`ResNet18-64` from scratch) vs. Milestone 1 Classifiers:**
+   - The Milestone 1 supervised baseline (4-layer plain CNN encoder, ~1.74M params) achieved `0.7226` TEST macro-F1. Replacing it with a `64x64`-adapted ResNet (`3x3` stride-1 stem without max-pooling, plus residual skip connections across 4 stages) should substantially outperform the Milestone 1 CNN and fine-tuned VAE encoder (`0.7360` TEST macro-F1), because residual connections allow deeper feature hierarchies without vanishing gradients while preserving full `64x64` spatial detail in early layers.
+   - We expect `ResNet18-64` to reach roughly **0.78–0.85** VAL macro-F1, though training from scratch on 11,529 images will still lag behind the ImageNet-1k pretrained ResNet-18 upper reference (`0.9700` TEST macro-F1).
+2. **Hyperparameter Sensitivity (≤ 8 trials):**
+   - With `batch_size = 64` and `max_steps = 5430` (30 epochs) under the fixed Milestone 1 augmentation (`RandomCrop(64, pad=4)` + `RandomHorizontalFlip`), `AdamW` with moderate learning rate (`3e-4` to `1e-3`) and light weight decay / label smoothing should generalize better and overfit less than unregularized `Adam` or overly high learning rates.
+   - A compact `ResNet18-64` (`32-64-128-256`, ~2.8M params) may generalize competitively with the full `64-128-256-512` (~11.2M params) if 11,529 training images cause overfitting in the wider network.
