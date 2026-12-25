@@ -1,0 +1,48 @@
+{
+  "evidence_type": "Transcribed from supplied executed notebook; not original Drive JSON",
+  "received_notebook_sha256": "66caaaceb80b994a93a4e5a7f2e4a08a275f26fcde28939476837bde2fa3b46b",
+  "trials": [
+    {
+      "learning_rate": 0.001,
+      "best_val": {
+        "loss": 0.452481864926105,
+        "accuracy": 0.8696330991412958,
+        "macro_f1": 0.8666181382686091
+      },
+      "run_json_path_reported_by_colab": "/content/drive/MyDrive/T24_M2_Efficient/cropflip_v1/results/runs/efficient_adamw_seed42_20261218T215244363770Z.json"
+    },
+    {
+      "learning_rate": 0.003,
+      "best_val": {
+        "loss": 0.4482367240058972,
+        "accuracy": 0.8524590163934426,
+        "macro_f1": 0.8523071523536411
+      },
+      "run_json_path_reported_by_colab": "/content/drive/MyDrive/T24_M2_Efficient/cropflip_v1/results/runs/efficient_adamw_seed42_20261218T215735030533Z.json"
+    }
+  ],
+  "final_result_as_printed": {
+    "run_id": "efficient_adamw_seed42_20261218T215244363770Z",
+    "checkpoint_sha256": "ab121e1e2ec24d4951900d02581b2e45fc36bd7be901173ce26550d21f553aff",
+    "test_images": 500,
+    "test_accuracy": 0.87,
+    "test_macro_f1": 0.8687470224405146,
+    "selection_basis": "Highest VAL Macro-F1 among the two completed LR trials",
+    "test_input_hashes": {
+      "test_images_npy": "a47e16021b04da7ccfa8ac9408b2e2cf746db4eb19582a421ae4b0600b987b6f",
+      "test_metadata_csv": "1e4ad37348ffafcaf8bac1dfc74d042521b26ddad468288e0518de446d42d8a3"
+    },
+    "prior_test_exposure": "Older flip-only checkpoint was already evaluated; this protocol change follows M1 documentation.",
+    "protocol_provisional": true,
+    "parameters": 543050,
+    "training_seconds": 276.8841602750001,
+    "peak_gpu_memory_mib": 739.43701171875,
+    "inference_batch_size": 64,
+    "gpu_forward_ms_per_batch": 11.288518999999724,
+    "gpu_forward_ms_per_image_average": 0.17638310937499568,
+    "inference_scope": "GPU forward only; excludes loading and transfer"
+  },
+  "subset_verified_in_saved_output": true,
+  "source_capture_succeeded_in_colab": false,
+  "independent_gpu_execution": false
+}
