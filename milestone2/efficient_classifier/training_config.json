@@ -1,0 +1,16 @@
+{
+  "member": "Hanan (Person 1)",
+  "commit_hash": null,
+  "shared_protocol_confirmed": false,
+  "protocol_id": "cropflip_v1",
+  "seed": 42,
+  "learning_rates": [
+    0.001,
+    0.003
+  ],
+  "batch_size": 64,
+  "max_steps": 5430,
+  "patience": 5,
+  "flip_probability": 0.5,
+  "crop_padding": 4
+}

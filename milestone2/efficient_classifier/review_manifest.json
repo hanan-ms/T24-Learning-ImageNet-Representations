@@ -1,0 +1,13 @@
+{
+  "original_notebook_sha256": "66caaaceb80b994a93a4e5a7f2e4a08a275f26fcde28939476837bde2fa3b46b",
+  "reviewed_notebook_sha256": "5a5bc445e41cd1cb5540f7d552342b558427d74844e3767e09b04830d419f0b3",
+  "saved_outputs_preserved": true,
+  "edited_cell_ids": [
+    "imports-gpu",
+    "config",
+    "training-runner",
+    "export-functions"
+  ],
+  "source_export_stage": "After experiment, extracted from supplied notebook",
+  "uploads_performed": false
+}
