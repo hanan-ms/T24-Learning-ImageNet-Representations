@@ -1,0 +1,395 @@
+{
+  "run_id": "m2_classifier_agreement",
+  "member": "Malak",
+  "commit_hash": "TBD",
+  "judge_classifier": {
+    "model": "resnet18_64",
+    "optimizer": "AdamW",
+    "lr": 0.00031622776601683794,
+    "seed": 42,
+    "checkpoint": "screen_adamw_lr_3.1623e-4_seed42_best.pth",
+    "checkpoint_sha256": "0fcc4a2575744fd02fbc2919fe15863110df6f1eb8f472c72c9017bcc08662ff",
+    "val_sanity_check": {
+      "accuracy": 0.8868071818891491,
+      "macro_f1": 0.8845248079389789
+    }
+  },
+  "num_samples_per_generator": 10000,
+  "device": "CPU",
+  "vae_e3_class_conditional": {
+    "overall_agreement_pct": 22.259999999999998,
+    "mean_confidence": 0.5034995675086975,
+    "per_class": {
+      "0": {
+        "class_name": "Goldfinch",
+        "agreement_pct": 0.0,
+        "mean_confidence": 0.6792099475860596,
+        "count": 1000
+      },
+      "1": {
+        "class_name": "Hognose snake",
+        "agreement_pct": 0.4,
+        "mean_confidence": 0.36780601739883423,
+        "count": 1000
+      },
+      "2": {
+        "class_name": "Flatworm",
+        "agreement_pct": 49.4,
+        "mean_confidence": 0.446991890668869,
+        "count": 1000
+      },
+      "3": {
+        "class_name": "Kerry blue terrier",
+        "agreement_pct": 10.100000000000001,
+        "mean_confidence": 0.44328922033309937,
+        "count": 1000
+      },
+      "4": {
+        "class_name": "Irish terrier",
+        "agreement_pct": 0.1,
+        "mean_confidence": 0.46139660477638245,
+        "count": 1000
+      },
+      "5": {
+        "class_name": "Bow tie",
+        "agreement_pct": 1.0,
+        "mean_confidence": 0.45946449041366577,
+        "count": 1000
+      },
+      "6": {
+        "class_name": "CD player",
+        "agreement_pct": 3.5000000000000004,
+        "mean_confidence": 0.41503942012786865,
+        "count": 1000
+      },
+      "7": {
+        "class_name": "Loafer",
+        "agreement_pct": 0.0,
+        "mean_confidence": 0.4427874684333801,
+        "count": 1000
+      },
+      "8": {
+        "class_name": "Wardrobe",
+        "agreement_pct": 73.2,
+        "mean_confidence": 0.5331551432609558,
+        "count": 1000
+      },
+      "9": {
+        "class_name": "Granny Smith",
+        "agreement_pct": 84.89999999999999,
+        "mean_confidence": 0.7858555912971497,
+        "count": 1000
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        131,
+        0,
+        0,
+        0,
+        4,
+        0,
+        111,
+        754
+      ],
+      [
+        0,
+        4,
+        532,
+        0,
+        0,
+        0,
+        43,
+        0,
+        295,
+        126
+      ],
+      [
+        0,
+        2,
+        494,
+        5,
+        0,
+        1,
+        14,
+        0,
+        258,
+        226
+      ],
+      [
+        0,
+        2,
+        536,
+        101,
+        1,
+        6,
+        9,
+        0,
+        145,
+        200
+      ],
+      [
+        0,
+        5,
+        367,
+        3,
+        1,
+        0,
+        13,
+        0,
+        322,
+        289
+      ],
+      [
+        0,
+        0,
+        500,
+        31,
+        4,
+        10,
+        3,
+        0,
+        315,
+        137
+      ],
+      [
+        0,
+        22,
+        574,
+        63,
+        0,
+        22,
+        35,
+        0,
+        219,
+        65
+      ],
+      [
+        0,
+        2,
+        495,
+        88,
+        3,
+        3,
+        13,
+        0,
+        240,
+        156
+      ],
+      [
+        0,
+        0,
+        163,
+        2,
+        0,
+        0,
+        7,
+        0,
+        732,
+        96
+      ],
+      [
+        0,
+        0,
+        79,
+        1,
+        0,
+        3,
+        0,
+        0,
+        68,
+        849
+      ]
+    ]
+  },
+  "vaegan_ep50_class_conditional": {
+    "overall_agreement_pct": 26.36,
+    "mean_confidence": 0.5318699479103088,
+    "per_class": {
+      "0": {
+        "class_name": "Goldfinch",
+        "agreement_pct": 0.1,
+        "mean_confidence": 0.5699941515922546,
+        "count": 1000
+      },
+      "1": {
+        "class_name": "Hognose snake",
+        "agreement_pct": 26.200000000000003,
+        "mean_confidence": 0.40107300877571106,
+        "count": 1000
+      },
+      "2": {
+        "class_name": "Flatworm",
+        "agreement_pct": 27.200000000000003,
+        "mean_confidence": 0.4694352447986603,
+        "count": 1000
+      },
+      "3": {
+        "class_name": "Kerry blue terrier",
+        "agreement_pct": 63.5,
+        "mean_confidence": 0.5636876225471497,
+        "count": 1000
+      },
+      "4": {
+        "class_name": "Irish terrier",
+        "agreement_pct": 22.0,
+        "mean_confidence": 0.4617935121059418,
+        "count": 1000
+      },
+      "5": {
+        "class_name": "Bow tie",
+        "agreement_pct": 0.2,
+        "mean_confidence": 0.5501927733421326,
+        "count": 1000
+      },
+      "6": {
+        "class_name": "CD player",
+        "agreement_pct": 2.3,
+        "mean_confidence": 0.5018588900566101,
+        "count": 1000
+      },
+      "7": {
+        "class_name": "Loafer",
+        "agreement_pct": 0.1,
+        "mean_confidence": 0.5547027587890625,
+        "count": 1000
+      },
+      "8": {
+        "class_name": "Wardrobe",
+        "agreement_pct": 62.1,
+        "mean_confidence": 0.5570248365402222,
+        "count": 1000
+      },
+      "9": {
+        "class_name": "Granny Smith",
+        "agreement_pct": 59.9,
+        "mean_confidence": 0.6889365911483765,
+        "count": 1000
+      }
+    },
+    "confusion_matrix": [
+      [
+        1,
+        60,
+        249,
+        60,
+        96,
+        1,
+        0,
+        0,
+        81,
+        452
+      ],
+      [
+        0,
+        262,
+        253,
+        105,
+        101,
+        0,
+        3,
+        1,
+        257,
+        18
+      ],
+      [
+        0,
+        85,
+        272,
+        233,
+        148,
+        1,
+        0,
+        0,
+        191,
+        70
+      ],
+      [
+        0,
+        38,
+        111,
+        635,
+        105,
+        1,
+        0,
+        0,
+        34,
+        76
+      ],
+      [
+        0,
+        108,
+        200,
+        86,
+        220,
+        1,
+        0,
+        3,
+        336,
+        46
+      ],
+      [
+        0,
+        14,
+        136,
+        432,
+        294,
+        2,
+        0,
+        2,
+        114,
+        6
+      ],
+      [
+        0,
+        103,
+        174,
+        446,
+        123,
+        4,
+        23,
+        1,
+        123,
+        3
+      ],
+      [
+        0,
+        26,
+        94,
+        482,
+        274,
+        0,
+        0,
+        1,
+        119,
+        4
+      ],
+      [
+        0,
+        44,
+        77,
+        169,
+        81,
+        0,
+        0,
+        0,
+        621,
+        8
+      ],
+      [
+        0,
+        14,
+        171,
+        30,
+        66,
+        0,
+        0,
+        0,
+        120,
+        599
+      ]
+    ]
+  }
+}
