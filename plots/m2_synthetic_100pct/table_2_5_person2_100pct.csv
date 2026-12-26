@@ -1,0 +1,5 @@
+ratio,n_synthetic,val_accuracy,val_acc_std,val_macro_f1,val_f1_std,test_accuracy,test_macro_f1,checkpoint,sha256
+0.0,0,0.881863,0.006639,0.88015,0.006805,See Person 4 (3-seed mean; best seed=0.8920),See Person 4 (3-seed mean; best seed=0.8895),Person 4 AdamW 3-seed baseline,N/A
+0.25,2880,0.872756,0.0,0.871595,0.0,0.866,0.866119,m2_synth_100pct_r025_best.pth,54e47ad7988cb6b71e4d00f8bf9d9f728093f34ee8efc90ba86fa0aae96a3d7c
+0.5,5760,0.850117,0.0,0.84922,0.0,0.838,0.836189,m2_synth_100pct_r050_best.pth,43c8dd189d90b8d9115d66eaa1dc74969af3ddd0d2576a5fab5e05115bd19ac0
+1.0,11530,0.805621,0.0,0.805788,0.0,0.782,0.783006,m2_synth_100pct_r100_best.pth,aae5257a3bc700df78de012c584c9c345609386cc6e151bf89ee62db3542c5a1
