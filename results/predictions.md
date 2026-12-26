@@ -77,7 +77,7 @@ fine-tuned encoder and the supervised baseline were run at 10 %.
 3. **Latent Representation Quality (Linear Probe):**
    - Joint adversarial training may slightly alter the encoder's latent space compared to pure VAE training. We expect the VAE-GAN encoder's linear-probe accuracy to remain close to or slightly improve over the VAE encoder if the discriminator encourages more semantically coherent object structures, though excessive adversarial weight could degrade linear separability if reconstruction fidelity suffers.
 ## Study: Three Advanced Image Classifiers (Residual Classifier — ResNet18-64)
-**Author:** <Basant>
+**Author:** basant
 ### Predictions & Reasoning
 1. **Residual Convolutional Network (`ResNet18-64` from scratch) vs. Milestone 1 Classifiers:**
    - The Milestone 1 supervised baseline (4-layer plain CNN encoder, ~1.74M params) achieved `0.7226` TEST macro-F1. Replacing it with a `64x64`-adapted ResNet (`3x3` stride-1 stem without max-pooling, plus residual skip connections across 4 stages) should substantially outperform the Milestone 1 CNN and fine-tuned VAE encoder (`0.7360` TEST macro-F1), because residual connections allow deeper feature hierarchies without vanishing gradients while preserving full `64x64` spatial detail in early layers.
@@ -85,3 +85,10 @@ fine-tuned encoder and the supervised baseline were run at 10 %.
 2. **Hyperparameter Sensitivity (≤ 8 trials):**
    - With `batch_size = 64` and `max_steps = 5430` (30 epochs) under the fixed Milestone 1 augmentation (`RandomCrop(64, pad=4)` + `RandomHorizontalFlip`), `AdamW` with moderate learning rate (`3e-4` to `1e-3`) and light weight decay / label smoothing should generalize better and overfit less than unregularized `Adam` or overly high learning rates.
    - A compact `ResNet18-64` (`32-64-128-256`, ~2.8M params) may generalize competitively with the full `64-128-256-512` (~11.2M params) if 11,529 training images cause overfitting in the wider network.
+## Study: Generated Images as Training Data (100% Labels — ResNet18-64)
+**Author:** < Basant  >
+
+### Predictions & Reasoning
+- Adding class-conditional VAE-GAN samples at ratios 0.25, 0.5, and 1.0 to the full 100% real TRAIN set (11,529 images) may give only a **small gain, no change, or a slight drop** in VAL/TEST macro-F1 compared to the real-only baseline (0.8802 ± 0.0068 VAL macro-F1).
+- The VAE-GAN has a relatively high FID (~257.5 on class-conditional samples) compared to real ImageNet images, so at higher ratios (especially 1.0) synthetic artifacts and slightly blurred textures can dilute the real training distribution under a fixed 5,430-step budget.
+- Small ratios (0.25) may act as mild regularization, whereas ratio 1.0 is more likely to hurt or show no improvement over ratio 0.
